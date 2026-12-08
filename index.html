@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#296d51" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>Donasi Rehabilitasi Masjid Al-Ikhlas - Lingk. V Sidangkal</title>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #235e46;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+    }
+
+    body {
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      max-height: 100dvh;
+      overflow: hidden;
+      font-family: "Roboto", "Noto Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      background-color: #235e46;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overscroll-behavior: none;
+    }
+
+    .flyer-root {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      height: 100vh;
+      height: 100dvh;
+      max-height: 100dvh;
+      background: linear-gradient(180deg, #2c7557 0%, #296d51 50%, #1f563f 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding-top: max(7px, env(safe-area-inset-top));
+      padding-bottom: max(7px, env(safe-area-inset-bottom));
+      padding-left: max(11px, env(safe-area-inset-left));
+      padding-right: max(11px, env(safe-area-inset-right));
+      overflow: hidden;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    /* Bingkai Kubah Emas Halus */
+    .frame-inner {
+      pointer-events: none;
+      position: absolute;
+      inset: 5px;
+      border: 1px solid rgba(243, 216, 124, 0.25);
+      border-radius: 15px;
+    }
+    .dome-arch {
+      pointer-events: none;
+      position: absolute;
+      top: -50px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 340px;
+      height: 165px;
+      border-top-left-radius: 9999px;
+      border-top-right-radius: 9999px;
+      border: 1px solid rgba(243, 216, 124, 0.2);
+      background-color: rgba(243, 216, 124, 0.03);
+    }
+    .corner {
+      pointer-events: none;
+      position: absolute;
+      width: 13px;
+      height: 13px;
+      border-color: rgba(243, 216, 124, 0.55);
+      border-style: solid;
+    }
+    .corner-tl { top: 7px; left: 7px; border-width: 2px 0 0 2px; border-top-left-radius: 5px; }
+    .corner-tr { top: 7px; right: 7px; border-width: 2px 2px 0 0; border-top-right-radius: 5px; }
+    .corner-bl { bottom: 7px; left: 7px; border-width: 0 0 2px 2px; border-bottom-left-radius: 5px; }
+    .corner-br { bottom: 7px; right: 7px; border-width: 0 2px 2px 0; border-bottom-right-radius: 5px; }
+
+    /* Header */
+    .flyer-header {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      flex-shrink: 0;
+    }
+    .basmalah {
+      font-family: "Noto Naskh Arabic", "Traditional Arabic", Georgia, serif;
+      font-size: 16px;
+      line-height: 1.2;
+      color: #f3d87c;
+      letter-spacing: 0.02em;
+    }
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 9px;
+      margin-top: 2px;
+      border-radius: 9999px;
+      background-color: rgba(26, 73, 53, 0.75);
+      border: 1px solid rgba(243, 216, 124, 0.35);
+    }
+    .pulse-dot {
+      width: 5.5px;
+      height: 5.5px;
+      border-radius: 9999px;
+      background-color: #f3d87c;
+      animation: pulseSoft 2.8s infinite ease-in-out;
+    }
+    @keyframes pulseSoft {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.65; }
+    }
+    .badge-text {
+      font-size: 9px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: #f3d87c;
+    }
+    .main-title {
+      font-size: 15.5px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: #ffffff;
+      line-height: 1.2;
+      margin-top: 3px;
+    }
+    .subtitle {
+      font-size: 10.3px;
+      font-weight: 500;
+      color: rgba(209, 250, 229, 0.95);
+      line-height: 1.25;
+      margin-top: 1px;
+    }
+    .subtitle span {
+      font-weight: 700;
+      color: #f3d87c;
+    }
+    .legal-line {
+      font-size: 9.2px;
+      color: rgba(209, 250, 229, 0.85);
+      margin-top: 1px;
+    }
+    .hadith-box {
+      margin-top: 4px;
+      background-color: rgba(24, 67, 49, 0.8);
+      border: 1px solid rgba(243, 216, 124, 0.3);
+      border-left: 3px solid #f3d87c;
+      border-radius: 7px;
+      padding: 4px 8px;
+      text-align: left;
+    }
+    .hadith-text {
+      font-size: 10px;
+      line-height: 1.28;
+      color: rgba(255, 255, 255, 0.96);
+      font-weight: 500;
+      font-style: italic;
+    }
+    .hadith-source {
+      font-style: normal;
+      font-weight: 700;
+      color: #f3d87c;
+      font-size: 9.4px;
+    }
+
+    /* Area Slide Interaktif */
+    .slide-viewport {
+      position: relative;
+      z-index: 10;
+      flex: 1 1 auto;
+      min-height: 0;
+      margin: 5px 0;
+      display: flex;
+      flex-direction: column;
+      background-color: rgba(28, 78, 57, 0.58);
+      border: 1px solid rgba(243, 216, 124, 0.3);
+      border-radius: 12px;
+      padding: 6px 7px;
+      overflow: hidden;
+      touch-action: pan-y;
+    }
+    .tab-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 5px;
+      flex-shrink: 0;
+    }
+    .slide-tab {
+      flex: 1;
+      min-height: 30px;
+      padding: 4px 8px;
+      border-radius: 7px;
+      font-size: 10px;
+      font-weight: 700;
+      border: 1px solid rgba(243, 216, 124, 0.22);
+      background-color: rgba(22, 63, 46, 0.75);
+      color: #d1fae5;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .slide-tab.active {
+      background-color: #f3d87c;
+      color: #173f2e;
+      border-color: #f3d87c;
+    }
+    .pause-badge {
+      display: none;
+      font-size: 8.8px;
+      font-weight: 600;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background-color: rgba(243, 216, 124, 0.2);
+      color: #f3d87c;
+      border: 1px solid rgba(243, 216, 124, 0.3);
+      flex-shrink: 0;
+    }
+    .pause-badge.visible {
+      display: inline-block;
+    }
+
+    .slides-track {
+      position: relative;
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    .slides-track::-webkit-scrollbar {
+      display: none;
+    }
+
+    .slide-panel {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .slide-panel.hidden {
+      display: none;
+    }
+
+    /* Slide 1: Pengurus Inti BKM, Koordinator Bidang, & Panitia Pelaksana */
+    .slide1-stack {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 5px;
+    }
+    .two-col-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+    .card-box {
+      background-color: rgba(22, 63, 46, 0.76);
+      border: 1px solid rgba(243, 216, 124, 0.25);
+      border-radius: 8px;
+      padding: 5px 7px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      border-bottom: 1px solid rgba(243, 216, 124, 0.3);
+      padding-bottom: 2.5px;
+      margin-bottom: 3.5px;
+    }
+    .card-header-between {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(243, 216, 124, 0.3);
+      padding-bottom: 2.5px;
+      margin-bottom: 3.5px;
+    }
+    .dot-gold {
+      width: 5.5px;
+      height: 5.5px;
+      border-radius: 9999px;
+      background-color: #f3d87c;
+      flex-shrink: 0;
+    }
+    .card-title {
+      font-size: 9.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #f3d87c;
+    }
+    .person-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 2.5px;
+      font-size: 9.5px;
+      line-height: 1.16;
+    }
+    .person-item {
+      display: flex;
+      flex-direction: column;
+    }
+    .role-label {
+      display: block;
+      font-size: 7.8px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: rgba(167, 243, 208, 0.85);
+    }
+    .person-name {
+      font-weight: 700;
+      color: #ffffff;
+    }
+    .bidang-box {
+      background-color: rgba(22, 63, 46, 0.76);
+      border: 1px solid rgba(243, 216, 124, 0.25);
+      border-radius: 8px;
+      padding: 5px 7px;
+    }
+    .three-col-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
+      font-size: 9px;
+      line-height: 1.16;
+    }
+    .bidang-item {
+      background-color: rgba(31, 86, 63, 0.82);
+      border-radius: 6px;
+      padding: 4px 5px;
+      border: 1px solid rgba(243, 216, 124, 0.16);
+    }
+    .bidang-label {
+      display: block;
+      font-size: 7.8px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #f3d87c;
+    }
+    .bidang-name {
+      display: block;
+      font-weight: 600;
+      color: #ffffff;
+      margin-top: 1.5px;
+    }
+
+    /* Slide 2: Rincian RAB dulu di atas, Total di bawah */
+    .rab-card {
+      height: 100%;
+      background-color: rgba(22, 63, 46, 0.76);
+      border: 1px solid rgba(243, 216, 124, 0.25);
+      border-radius: 8px;
+      padding: 6px 8px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .rab-list {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      font-size: 9.2px;
+      line-height: 1.2;
+    }
+    .rab-cat {
+      font-size: 8.6px;
+      font-weight: 800;
+      color: #f3d87c;
+      margin-top: 2px;
+    }
+    .rab-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #e6fff2;
+      gap: 6px;
+      padding-left: 4px;
+    }
+    .rab-amount {
+      font-weight: 700;
+      color: #ffffff;
+      white-space: nowrap;
+    }
+    .rab-subtotal {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 9px;
+      font-weight: 700;
+      color: #f3d87c;
+      padding-left: 4px;
+      margin-bottom: 1px;
+    }
+    .rab-total-bottom {
+      margin-top: 4px;
+      padding-top: 4px;
+      border-top: 1px solid rgba(243, 216, 124, 0.35);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 10.2px;
+      font-weight: 800;
+      color: #f3d87c;
+      flex-shrink: 0;
+    }
+
+    /* Progress Bar */
+    .progress-track {
+      width: 100%;
+      height: 3.5px;
+      background-color: #123526;
+      border-radius: 9999px;
+      overflow: hidden;
+      margin-top: 4px;
+      flex-shrink: 0;
+    }
+    .progress-fill {
+      height: 100%;
+      background-color: #f3d87c;
+      width: 0%;
+      transition: width 0.1s linear;
+    }
+
+    /* Footer */
+    .flyer-footer {
+      position: relative;
+      z-index: 10;
+      flex-shrink: 0;
+      background-color: rgba(21, 59, 43, 0.94);
+      border: 1px solid rgba(243, 216, 124, 0.4);
+      border-radius: 11px;
+      padding: 7px 9px;
+    }
+    .bank-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .bank-badges {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .bank-pill {
+      padding: 2px 6px;
+      border-radius: 4px;
+      background-color: #f3d87c;
+      color: #153b2b;
+      font-size: 8.8px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .bank-code {
+      font-size: 9.5px;
+      color: #d1fae5;
+      font-weight: 500;
+    }
+    .rek-number {
+      display: block;
+      margin-top: 2px;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      color: #f3d87c;
+      -webkit-user-select: all;
+      user-select: all;
+    }
+    .rek-holder {
+      font-size: 10px;
+      font-weight: 600;
+      color: #ffffff;
+      line-height: 1.2;
+    }
+    .rek-holder span {
+      color: #d1fae5;
+    }
+    .copy-btn {
+      flex-shrink: 0;
+      min-height: 38px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 5px 11px;
+      border-radius: 8px;
+      border: none;
+      background-color: #f3d87c;
+      color: #153b2b;
+      font-weight: 800;
+      font-size: 10px;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .copy-btn:active {
+      transform: scale(0.96);
+    }
+
+    .wa-row {
+      margin-top: 6px;
+      padding-top: 6px;
+      border-top: 1px solid rgba(243, 216, 124, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .contact-info {
+      min-width: 0;
+    }
+    .contact-label {
+      display: block;
+      font-size: 8.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: rgba(167, 243, 208, 0.85);
+    }
+    .contact-name {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #ffffff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .wa-btn {
+      flex-shrink: 0;
+      min-height: 34px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 9px;
+      border-radius: 8px;
+      background-color: #25D366;
+      color: #0b2919;
+      font-weight: 800;
+      font-size: 10px;
+      text-decoration: none;
+      touch-action: manipulation;
+    }
+    .wa-btn:active {
+      transform: scale(0.96);
+    }
+
+    .android-toast {
+      position: fixed;
+      left: 50%;
+      bottom: max(18px, calc(env(safe-area-inset-bottom) + 12px));
+      transform: translateX(-50%) translateY(16px);
+      background-color: #112e21;
+      color: #f3d87c;
+      border: 1px solid rgba(243, 216, 124, 0.45);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 99;
+      white-space: nowrap;
+    }
+    .android-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <main id="flyerRoot" class="flyer-root">
+    <!-- Bingkai Kubah Emas Halus -->
+    <div class="frame-inner"></div>
+    <div class="dome-arch"></div>
+    <div class="corner corner-tl"></div>
+    <div class="corner corner-tr"></div>
+    <div class="corner corner-bl"></div>
+    <div class="corner corner-br"></div>
+
+    <!-- HEADER -->
+    <header class="flyer-header">
+      <p class="basmalah">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</p>
+      <div class="badge-pill">
+        <span class="pulse-dot"></span>
+        <span class="badge-text">Open Donasi &amp; Wakaf Pembangunan</span>
+      </div>
+      <h1 class="main-title">REHABILITASI MASJID AL-IKHLAS</h1>
+      <p class="subtitle">
+        Lingk. V Melati Seberang, Kel. Sidangkal &bull; <span>Nov 2026 s.d. Selesai</span>
+      </p>
+      <p class="legal-line">SK KUA Kec. Padangsidimpuan Selatan No. 07 Tahun 2026</p>
+
+      <div class="hadith-box">
+        <p class="hadith-text">
+          “Siapa yang membangun masjid karena Allah, maka Allah akan bangunkan baginya rumah di surga.”
+          <span class="hadith-source">(HR. Bukhari &amp; Muslim)</span>
+        </p>
+      </div>
+    </header>
+
+    <!-- AREA SLIDE OTOMATIS -->
+    <section id="slideViewport" class="slide-viewport">
+      <div class="tab-bar">
+        <button type="button" data-slide="0" class="slide-tab active">
+          1. Pengurus &amp; Panitia
+        </button>
+        <button type="button" data-slide="1" class="slide-tab">
+          2. Rincian RAB
+        </button>
+        <span id="pauseBadge" class="pause-badge">Dijeda</span>
+      </div>
+
+      <div id="slidesTrack" class="slides-track">
+        <!-- SLIDE 1: PENGURUS INTI BKM, KOORDINATOR BIDANG, & PANITIA PELAKSANA -->
+        <div class="slide-panel" data-index="0">
+          <div class="slide1-stack">
+            <div class="two-col-grid">
+              <div class="card-box">
+                <div>
+                  <div class="card-header">
+                    <span class="dot-gold"></span>
+                    <h2 class="card-title">Pengurus Inti BKM</h2>
+                  </div>
+                  <ul class="person-list">
+                    <li class="person-item">
+                      <span class="role-label">Ketua BKM</span>
+                      <span class="person-name">H. Sofyan Adli Hasibuan</span>
+                    </li>
+                    <li class="person-item">
+                      <span class="role-label">Wakil Ketua</span>
+                      <span class="person-name">Sufriadi</span>
+                    </li>
+                    <li class="person-item">
+                      <span class="role-label">Sekretaris</span>
+                      <span class="person-name">Darno</span>
+                    </li>
+                    <li class="person-item">
+                      <span class="role-label">Bendahara</span>
+                      <span class="person-name">Indra Martua Nasution</span>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="card-box">
+                <div>
+                  <div class="card-header">
+                    <span class="dot-gold"></span>
+                    <h2 class="card-title">Panitia Pelaksana</h2>
+                  </div>
+                  <ul class="person-list">
+                    <li class="person-item">
+                      <span class="role-label">Ketua Panitia</span>
+                      <span class="person-name">Sudirman</span>
+                    </li>
+                    <li class="person-item">
+                      <span class="role-label">Sekretaris</span>
+                      <span class="person-name">Darno</span>
+                    </li>
+                    <li class="person-item">
+                      <span class="role-label">Bendahara &amp; Konfirmasi</span>
+                      <span class="person-name">Amri Martua Nasution</span>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="bidang-box">
+              <div class="card-header">
+                <span class="dot-gold"></span>
+                <h2 class="card-title">Koordinator Bidang</h2>
+              </div>
+              <div class="three-col-grid">
+                <div class="bidang-item">
+                  <span class="bidang-label">Bid. Idarah</span>
+                  <span class="bidang-name">H. Ahmad Bardan Hasibuan</span>
+                </div>
+                <div class="bidang-item">
+                  <span class="bidang-label">Bid. Imarah</span>
+                  <span class="bidang-name">H. Rustadi</span>
+                </div>
+                <div class="bidang-item">
+                  <span class="bidang-label">Bid. Ri'ayah</span>
+                  <span class="bidang-name">Sudirman</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SLIDE 2: RINCIAN RAB DULU DI ATAS, JUMLAH & TOTAL DI BAWAH -->
+        <div class="slide-panel hidden" data-index="1">
+          <div class="rab-card">
+            <div>
+              <div class="card-header-between">
+                <h2 class="card-title">Rincian RAB Rehabilitasi</h2>
+                <span style="font-size: 8.5px; color: rgba(209,250,229,0.85);">Masjid Al-Ikhlas</span>
+              </div>
+              <div class="rab-list">
+                <div class="rab-cat">A. Pekerjaan Fisik &amp; Bangunan</div>
+                <div class="rab-row">
+                  <span>1. Perbaikan atap/genteng bocor</span>
+                  <span class="rab-amount">Rp 7.500.000</span>
+                </div>
+                <div class="rab-row">
+                  <span>2. Penggantian plafon rusak 220 m²</span>
+                  <span class="rab-amount">Rp 33.000.000</span>
+                </div>
+                <div class="rab-row">
+                  <span>3. Pengecatan dinding 450 m²</span>
+                  <span class="rab-amount">Rp 20.250.000</span>
+                </div>
+                <div class="rab-row">
+                  <span>4. Renovasi keramik wudhu &amp; WC</span>
+                  <span class="rab-amount">Rp 12.000.000</span>
+                </div>
+                <div class="rab-subtotal">
+                  <span>Jumlah A</span>
+                  <span>Rp 72.750.000</span>
+                </div>
+
+                <div class="rab-cat">B. Sarana &amp; Prasarana</div>
+                <div class="rab-row">
+                  <span>5. Karpet sajadah 10 Roll</span>
+                  <span class="rab-amount">Rp 25.000.000</span>
+                </div>
+                <div class="rab-row">
+                  <span>6. Sound system &amp; wireless mic</span>
+                  <span class="rab-amount">Rp 15.000.000</span>
+                </div>
+                <div class="rab-row">
+                  <span>7. AC / Kipas angin dinding 4 Unit</span>
+                  <span class="rab-amount">Rp 18.000.000</span>
+                </div>
+                <div class="rab-row">
+                  <span>8. Perbaikan listrik &amp; lampu</span>
+                  <span class="rab-amount">Rp 6.000.000</span>
+                </div>
+                <div class="rab-row">
+                  <span>9. Pengadaan mimbar khatib 1 Unit</span>
+                  <span class="rab-amount">Rp 5.500.000</span>
+                </div>
+                <div class="rab-subtotal">
+                  <span>Jumlah B</span>
+                  <span>Rp 69.500.000</span>
+                </div>
+
+                <div class="rab-cat">C. Operasional &amp; Tak Terduga</div>
+                <div class="rab-row">
+                  <span>10. Upah tenaga ahli / tukang 60 HOK</span>
+                  <span class="rab-amount">Rp 9.000.000</span>
+                </div>
+                <div class="rab-row">
+                  <span>11. Dana tak terduga 5%</span>
+                  <span class="rab-amount">Rp 6.600.000</span>
+                </div>
+                <div class="rab-subtotal">
+                  <span>Jumlah C</span>
+                  <span>Rp 15.600.000</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="rab-total-bottom">
+              <span>TOTAL KEBUTUHAN DANA</span>
+              <span>Rp 157.850.000</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="progress-track">
+        <div id="slideProgress" class="progress-fill"></div>
+      </div>
+    </section>
+
+    <!-- FOOTER REKENING & KONFIRMASI WA -->
+    <footer class="flyer-footer">
+      <div class="bank-row">
+        <div>
+          <div class="bank-badges">
+            <span class="bank-pill">Bank Muamalat</span>
+            <span class="bank-code">Kode Bank: 147</span>
+          </div>
+          <span id="rekNumber" class="rek-number">2310044539</span>
+          <p class="rek-holder">a.n. <span>MASJID AL - IKHLAS</span></p>
+        </div>
+
+        <button type="button" id="copyBtn" onclick="copyRekening()" class="copy-btn">
+          <svg width="15" height="15" style="margin-bottom:2px;" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+          </svg>
+          <span id="copyBtnText">Salin Rek</span>
+        </button>
+      </div>
+
+      <div class="wa-row">
+        <div class="contact-info">
+          <span class="contact-label">Konfirmasi Donasi / Jemput Infaq</span>
+          <span class="contact-name">Amri Martua Nasution (0821-6002-9265)</span>
+        </div>
+        <a href="https://wa.me/6282160029265?text=Assalamu'alaikum%20Wr.%20Wb.%20Bapak%20Amri%20Martua%20Nasution,%20saya%20ingin%20konfirmasi%20donasi%20Rehabilitasi%20Masjid%20Al-Ikhlas%20Lingk.%20V%20Melati%20Seberang,%20Kel.%20Sidangkal."
+           target="_blank" rel="noopener noreferrer" class="wa-btn">
+          <svg width="13" height="13" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.6 5.95L0 24l6.33-1.66a11.86 11.86 0 0 0 5.73 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42zM12.07 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.76.98 1-3.66-.24-.38a9.86 9.86 0 0 1-1.51-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7c0 5.46-4.44 9.89-9.89 9.89zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/>
+          </svg>
+          <span>Konfirmasi WA</span>
+        </a>
+      </div>
+    </footer>
+  </main>
+
+  <div id="androidToast" class="android-toast" role="status" aria-live="polite">
+    No. rekening 2310044539 tersalin
+  </div>
+
+  <script>
+    const panels = document.querySelectorAll('.slide-panel');
+    const tabs = document.querySelectorAll('.slide-tab');
+    const progressBar = document.getElementById('slideProgress');
+    const slideViewport = document.getElementById('slideViewport');
+    const pauseBadge = document.getElementById('pauseBadge');
+    const toastEl = document.getElementById('androidToast');
+
+    let currentSlide = 0;
+    let isPaused = false;
+    let progress = 0;
+    const SLIDE_DURATION = 5500;
+    const TICK = 100;
+    let resumeTimeout = null;
+    let toastTimeout = null;
+
+    function showSlide(index) {
+      currentSlide = index;
+      progress = 0;
+      progressBar.style.width = '0%';
+
+      panels.forEach((panel, idx) => {
+        if (idx === index) {
+          panel.classList.remove('hidden');
+        } else {
+          panel.classList.add('hidden');
+        }
+      });
+
+      tabs.forEach((tab, idx) => {
+        if (idx === index) {
+          tab.classList.add('active');
+        } else {
+          tab.classList.remove('active');
+        }
+      });
+    }
+
+    function pauseAutoSlide() {
+      isPaused = true;
+      pauseBadge.classList.add('visible');
+      if (resumeTimeout) clearTimeout(resumeTimeout);
+    }
+
+    function scheduleResume(delay = 2500) {
+      if (resumeTimeout) clearTimeout(resumeTimeout);
+      resumeTimeout = setTimeout(() => {
+        isPaused = false;
+        pauseBadge.classList.remove('visible');
+      }, delay);
+    }
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const idx = parseInt(tab.getAttribute('data-slide'), 10);
+        showSlide(idx);
+        pauseAutoSlide();
+        scheduleResume(3500);
+      });
+    });
+
+    slideViewport.addEventListener('touchstart', () => pauseAutoSlide(), { passive: true });
+    slideViewport.addEventListener('touchend', () => scheduleResume(2500), { passive: true });
+    slideViewport.addEventListener('touchcancel', () => scheduleResume(2500), { passive: true });
+    slideViewport.addEventListener('mousedown', () => pauseAutoSlide());
+    slideViewport.addEventListener('mouseup', () => scheduleResume(2500));
+    slideViewport.addEventListener('scroll', () => {
+      pauseAutoSlide();
+      scheduleResume(2500);
+    }, { passive: true });
+
+    setInterval(() => {
+      if (isPaused) return;
+      progress += (TICK / SLIDE_DURATION) * 100;
+      if (progress >= 100) {
+        const next = (currentSlide + 1) % panels.length;
+        showSlide(next);
+      } else {
+        progressBar.style.width = progress + '%';
+      }
+    }, TICK);
+
+    function showToast(msg) {
+      if (!toastEl) return;
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      if (toastTimeout) clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toastEl.classList.remove('show');
+      }, 2200);
+    }
+
+    function copyRekening() {
+      const rek = '2310044539';
+      const btnText = document.getElementById('copyBtnText');
+
+      const onSuccess = () => {
+        btnText.textContent = 'Tersalin!';
+        showToast('No. rekening ' + rek + ' tersalin');
+        setTimeout(() => {
+          btnText.textContent = 'Salin Rek';
+        }, 2000);
+      };
+
+      if (navigator.clipboard && window.isSecureContext && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(rek).then(onSuccess).catch(() => fallbackCopy(rek, onSuccess));
+      } else {
+        fallbackCopy(rek, onSuccess);
+      }
+    }
+
+    function fallbackCopy(text, callback) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.setAttribute('readonly', '');
+      textarea.style.position = 'fixed';
+      textarea.style.top = '0';
+      textarea.style.left = '0';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.focus();
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        callback();
+      } catch (e) {
+        showToast('Rekening: ' + text);
+      }
+      document.body.removeChild(textarea);
+    }
+  </script>
+</body>
+</html>
